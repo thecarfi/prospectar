@@ -23,6 +23,10 @@ const validarEntradaCotacao = [
     .optional({ nullable: true })
     .isFloat({ min: 0 })
     .withMessage('Comprimento inválido'),
+  body('quantidade_volume')
+    .optional({ nullable: true })
+    .isInt({ min: 1 })
+    .withMessage('Quantidade de volumes deve ser um inteiro maior que zero'),
   body('valor_nf').isFloat({ gt: 0 }).withMessage('Valor NF deve ser maior que zero'),
   body('peso').isFloat({ min: 0 }).withMessage('Peso inválido'),
   body('rota').optional({ nullable: true }).isObject().withMessage('Rota (override) inválida'),

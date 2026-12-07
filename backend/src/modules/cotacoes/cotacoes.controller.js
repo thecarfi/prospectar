@@ -14,6 +14,7 @@ const COTACAO_COLUNAS = `
   largura::float8 AS largura,
   altura::float8 AS altura,
   comprimento::float8 AS comprimento,
+  quantidade_volume,
   valor_nf::float8 AS valor_nf,
   peso::float8 AS peso,
   parametros,
@@ -264,14 +265,14 @@ async function criar(req, res, next) {
     const { rows } = await pool.query(
       `INSERT INTO cotacoes (
          cliente_texto, cliente_id, rota_id, rota_nome, icms_rota, frete_minimo_rota,
-         largura, altura, comprimento, valor_nf, peso, parametros,
+         largura, altura, comprimento, quantidade_volume, valor_nf, peso, parametros,
          peso_cubado, peso_cubado_multiplicado, peso_definido,
          frete_peso, frete_percentual_valor, frete_minimo_valor, frete_escolhido,
          valor_frete, icms_valor, seguro_valor, gris_valor, pedagio_valor,
          sec_cat_valor, valor_generalidade, valor_total, cotado_por
        ) VALUES (
          $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16,
-         $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28
+         $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29
        )
        RETURNING ${COTACAO_COLUNAS}`,
       [
@@ -284,6 +285,7 @@ async function criar(req, res, next) {
         paraNumero(req.body.largura),
         paraNumero(req.body.altura),
         paraNumero(req.body.comprimento),
+        resultado.quantidade_volume,
         paraNumero(req.body.valor_nf),
         paraNumero(req.body.peso),
         JSON.stringify(parametros),

@@ -38,7 +38,13 @@ function calcularCotacao(entrada, rota, parametros) {
   const valorNf = paraNumero(entrada.valor_nf);
   const peso = paraNumero(entrada.peso);
 
-  const pesoCubado = largura * altura * comprimento;
+  const quantidadeVolumeInformada = Math.trunc(paraNumero(entrada.quantidade_volume));
+  const quantidadeVolume =
+    Number.isInteger(quantidadeVolumeInformada) && quantidadeVolumeInformada > 0
+      ? quantidadeVolumeInformada
+      : 1;
+
+  const pesoCubado = largura * altura * comprimento * quantidadeVolume;
   const pesoCubadoMultiplicado = pesoCubado * FATOR_CUBAGEM;
   const pesoDefinido = Math.max(pesoCubadoMultiplicado, peso);
 
@@ -65,6 +71,7 @@ function calcularCotacao(entrada, rota, parametros) {
   const valorTotal = valorFreteEscolhido + icms + valorGeneralidade;
 
   return {
+    quantidade_volume: quantidadeVolume,
     peso_cubado: pesoCubado,
     peso_cubado_multiplicado: pesoCubadoMultiplicado,
     peso_definido: pesoDefinido,

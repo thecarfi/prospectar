@@ -243,7 +243,8 @@ Exemplo de body com `json_coletado`:
 
 A lógica de cálculo fica em `backend/src/modules/cotacoes/cotacoes.calc.js`:
 
-- Peso cubado = Largura × Altura × Comprimento (metros); peso cubado multiplicado = cubado × 300
+- Peso cubado = Largura × Altura × Comprimento × Quantidade de volumes (metros); peso cubado
+  multiplicado = cubado × 300
 - Peso definido = maior(peso cubado × 300, peso informado)
 - Frete peso = peso definido × `valor_quilo`
 - Frete percentual = Valor NF × `frete_percentual`
@@ -254,6 +255,9 @@ A lógica de cálculo fica em `backend/src/modules/cotacoes/cotacoes.calc.js`:
 
 O botão **Calcular** usa `POST /api/cotacoes/calcular` (não persiste) e **Salvar cotação** usa
 `POST /api/cotacoes`, recalculando no servidor e gravando o histórico.
+
+O campo **Quantidade volume** é um inteiro maior que zero, preenchido por padrão com `1`, e
+multiplica o peso cubado. O valor usado é gravado no histórico e exibido no detalhe da cotação.
 
 Nas abas **Rotas** e **Generalidades** da tela de Cotação é possível editar ICMS, frete mínimo e
 os valores das generalidades apenas em memória (não gravam no banco). Ao calcular ou salvar, esses

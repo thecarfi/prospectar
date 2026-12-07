@@ -312,6 +312,7 @@ export interface CotacaoEntrada {
   cliente_texto?: string | null;
   cliente_id?: number | null;
   rota_id: number;
+  quantidade_volume?: number;
   largura?: number;
   altura?: number;
   comprimento?: number;
@@ -322,6 +323,7 @@ export interface CotacaoEntrada {
 }
 
 export interface CotacaoResultado {
+  quantidade_volume: number;
   peso_cubado: number;
   peso_cubado_multiplicado: number;
   peso_definido: number;

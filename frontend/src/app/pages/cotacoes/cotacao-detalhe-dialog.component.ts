@@ -137,6 +137,10 @@ export class CotacaoDetalheDialogComponent {
         titulo: 'Encomenda',
         itens: [
           {
+            rotulo: 'Quantidade volume',
+            valor: formatarDecimal(cotacao.quantidade_volume, 0),
+          },
+          {
             rotulo: 'Comprimento (m)',
             valor: formatarDecimal(cotacao.comprimento),
           },

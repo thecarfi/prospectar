@@ -21,6 +21,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { EnterProximoDirective } from '../../core/directives/enter-proximo.directive';
 import { CotacaoService } from '../../core/services/cotacao.service';
 import { ClientesService } from '../../core/services/clientes.service';
 import {
@@ -78,6 +79,7 @@ const ROTULOS_GENERALIDADES: Record<string, string> = {
     MatPaginatorModule,
     MatProgressBarModule,
     MatTooltipModule,
+    EnterProximoDirective,
   ],
   template: `
     <div class="header">
@@ -99,7 +101,7 @@ const ROTULOS_GENERALIDADES: Record<string, string> = {
       <mat-tab label="Cotação">
         <div class="tab-content">
           <mat-card>
-            <mat-card-content>
+            <mat-card-content appEnterProximo>
               <form [formGroup]="formulario" class="form-grid">
                 <mat-form-field appearance="outline">
                   <mat-label>Cliente</mat-label>
@@ -127,6 +129,15 @@ const ROTULOS_GENERALIDADES: Record<string, string> = {
                       {{ rota.nome }}
                     </mat-option>
                   </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Quantidade volume</mat-label>
+                  <input
+                    matInput
+                    formControlName="quantidade_volume"
+                    inputmode="numeric"
+                  />
                 </mat-form-field>
 
                 <mat-form-field appearance="outline">
@@ -552,6 +563,7 @@ export class CotacaoComponent implements OnInit {
   readonly formulario = this.fb.group({
     cliente_texto: [''],
     rota_id: [null as number | null, Validators.required],
+    quantidade_volume: ['1', Validators.required],
     largura: [''],
     altura: [''],
     comprimento: [''],
@@ -763,6 +775,16 @@ export class CotacaoComponent implements OnInit {
       return null;
     }
 
+    const quantidadeVolume = lerDecimal(valorFormulario.quantidade_volume);
+    if (!Number.isInteger(quantidadeVolume) || quantidadeVolume < 1) {
+      this.snackBar.open(
+        'Informe uma quantidade de volumes válida (inteiro maior que zero).',
+        'Fechar',
+        { duration: 3000 }
+      );
+      return null;
+    }
+
     const indiceRota = this.rotas.findIndex(
       (rota) => rota.id === Number(valorFormulario.rota_id)
     );
@@ -809,6 +831,7 @@ export class CotacaoComponent implements OnInit {
       cliente_texto: String(valorFormulario.cliente_texto ?? '').trim() || null,
       cliente_id: this.clienteSelecionado?.id ?? null,
       rota_id: Number(valorFormulario.rota_id),
+      quantidade_volume: quantidadeVolume,
       largura: dimensoes[0],
       altura: dimensoes[1],
       comprimento: dimensoes[2],
@@ -845,9 +868,11 @@ export class CotacaoComponent implements OnInit {
           {
             rotulo: 'Peso cubado',
             valor: formatarDecimal(resultado.peso_cubado),
-            ajuda: `${formatarDecimal(entrada.largura)} × ${formatarDecimal(
-              entrada.altura
-            )} × ${formatarDecimal(entrada.comprimento)}`,
+            ajuda: `${entrada.quantidade_volume ?? 1} volume(s) × ${formatarDecimal(
+              entrada.largura
+            )} × ${formatarDecimal(entrada.altura)} × ${formatarDecimal(
+              entrada.comprimento
+            )}`,
           },
           {
             rotulo: 'Peso informado',
